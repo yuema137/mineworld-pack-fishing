@@ -1,7 +1,7 @@
 [package]
 name = "acme-fishing"
 description = "A third-party MineWorld System Pack: fishing at a place whose file says it has water. A person at a spot is offered `fish`; after the spot's minutes the catch comes into their holdings through inventory's checked constructor."
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.97.1"
 license = "MIT"
@@ -23,6 +23,9 @@ mineworld-inventory = "0.1"
 # Already in MineWorld's lock at these versions: installing this pack adds no registry crate.
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.151"
+# The section's JSON Schema: MineWorld's SDK requires one on every section type (MineWorld ARC-90,
+# DEP-49), and its generated reference is rendered from it. The version MineWorld's lock holds.
+schemars = { version = "1.2.3", default-features = false, features = ["derive", "std"] }
 
 # This pack's own tests only. Cargo never resolves a dependency's dev-dependencies, so a build that
 # installs the pack never sees these.

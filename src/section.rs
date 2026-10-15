@@ -17,7 +17,7 @@ pub const SHORTEST: u32 = 30;
 /// The longest catch, in minutes.
 pub const LONGEST: u32 = 240;
 
-/// The section as authored:
+/// A fishing spot: what a person standing here catches, and how long a catch takes.
 ///
 /// ```yaml
 /// fishing:
@@ -25,19 +25,25 @@ pub const LONGEST: u32 = 240;
 ///   minutes: 60        # how long a catch takes, 30 to 240
 /// ```
 ///
-/// Minutes outside `30..=240` are refused as the section is decoded, with its line and column.
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+/// Minutes outside `30..=240` are refused as the section is decoded, with its line and column. The
+/// schema is the section's entry in MineWorld's generated reference (MineWorld `ARC-90`).
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, schemars::JsonSchema)]
 #[serde(try_from = "RawSpot")]
+#[schemars(with = "RawSpot", example = serde_json::json!({ "catch": "fish", "minutes": 60 }))]
 pub struct AuthoredSpot {
     catch: EntityKey,
     minutes: u32,
 }
 
 /// The fields as written, before the minutes are checked.
-#[derive(Deserialize)]
+#[derive(Deserialize, schemars::JsonSchema)]
 #[serde(deny_unknown_fields)]
 struct RawSpot {
+    /// What is caught here: an item key.
+    #[schemars(with = "String")]
     catch: EntityKey,
+    /// How long one catch takes, in minutes: 30 to 240.
+    #[schemars(range(min = 30, max = 240))]
     minutes: u32,
 }
 
