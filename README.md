@@ -34,4 +34,4 @@ cargo test        # fetches MineWorld at the commit pinned in Cargo.toml's [patc
 ```
 
 Against a local MineWorld checkout instead, pass `--config 'patch.crates-io.<crate>.path="…"'` for each
-patched crate. MIT licensed.
+patched crate. MITNC-1.0 licensed.
